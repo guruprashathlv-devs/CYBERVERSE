@@ -23,25 +23,28 @@ block("Cyber Defence HQ",0,0,-24,19,12,15,concrete);block("HQ glass facade",0,3,
 for(let x=-6;x<=6;x+=2)block("HQ mullion",x,3,-16.15,.12,5,.2,metal);
 const lobby=new PointLight("HQ entrance light",new Vector3(0,5,-14),scene);lobby.diffuse=new Color3(.04,.9,.75);lobby.intensity=450;lobby.range=24;
 const player=new TransformNode("player",scene);player.position.set(0,0,8);
-const suit=pbr("defender carbon suit",new Color3(.025,.08,.09),.6,.38),armor=pbr("defender armor",new Color3(.12,.23,.24),.7,.3),visorMat=new StandardMaterial("visor glow",scene);visorMat.emissiveColor=new Color3(.04,.8,.72);
-// Layered procedural field-operative character: armor, joints, utility rig and boots.
-const torso=MeshBuilder.CreateCapsule("armored torso",{height:1.18,radius:.31},scene);torso.parent=player;torso.position.y=1.13;torso.material=suit;
-const chest=MeshBuilder.CreateBox("segmented chest plate",{width:.57,height:.55,depth:.19},scene);chest.parent=player;chest.position.set(0,1.28,.245);chest.material=armor;
-const chestCore=MeshBuilder.CreateBox("chest status light",{width:.12,height:.19,depth:.025},scene);chestCore.parent=player;chestCore.position.set(0,1.31,.35);chestCore.material=visorMat;
-const head=MeshBuilder.CreateSphere("tactical helmet",{diameter:.47,segments:20},scene);head.parent=player;head.position.y=1.91;head.material=armor;
-const visor=MeshBuilder.CreateBox("wraparound visor",{width:.37,height:.12,depth:.255},scene);visor.parent=player;visor.position.set(0,1.94,.17);visor.material=visorMat;
-const collar=MeshBuilder.CreateCylinder("helmet collar",{height:.14,diameter:.42},scene);collar.parent=player;collar.position.y=1.65;collar.material=metal;
-const belt=MeshBuilder.CreateCylinder("utility belt",{height:.16,diameter:.62},scene);belt.parent=player;belt.position.y=.68;belt.material=metal;
-const pack=MeshBuilder.CreateBox("field equipment pack",{width:.48,height:.7,depth:.22},scene);pack.parent=player;pack.position.set(0,1.2,-.29);pack.material=suit;
+
+const suit=pbr("tailored midnight suit",new Color3(.055,.075,.095),.18,.62),shirt=pbr("white shirt",new Color3(.82,.86,.84),.02,.72),tie=pbr("deep teal tie",new Color3(.025,.22,.2),.12,.4),skin=pbr("natural skin",new Color3(.58,.36,.25),0,.78),hair=pbr("dark brown hair",new Color3(.055,.038,.03),0,.82),shoe=pbr("polished leather shoes",new Color3(.045,.038,.032),.18,.32),detail=pbr("suit details",new Color3(.28,.34,.34),.5,.38);
+const torso=MeshBuilder.CreateCapsule("tailored suit jacket",{height:1.12,radius:.3},scene);torso.parent=player;torso.position.y=1.12;torso.material=suit;
+const shirtFront=MeshBuilder.CreateBox("shirt front",{width:.31,height:.72,depth:.035},scene);shirtFront.parent=player;shirtFront.position.set(0,1.2,.285);shirtFront.material=shirt;
+const tieMesh=MeshBuilder.CreateBox("teal necktie",{width:.075,height:.42,depth:.045},scene);tieMesh.parent=player;tieMesh.position.set(0,1.22,.312);tieMesh.material=tie;
+const neck=MeshBuilder.CreateCylinder("neck",{height:.2,diameter:.19},scene);neck.parent=player;neck.position.y=1.73;neck.material=skin;
+const head=MeshBuilder.CreateSphere("face",{diameter:.43,segments:24},scene);head.parent=player;head.position.set(0,1.99,.015);head.scaling.set(.82,1.12,.86);head.material=skin;
+const hairCap=MeshBuilder.CreateSphere("styled hair",{diameter:.445,segments:20},scene);hairCap.parent=player;hairCap.position.set(0,2.13,-.025);hairCap.scaling.set(.84,.55,.9);hairCap.material=hair;
+const nose=MeshBuilder.CreateSphere("nose",{diameter:.07,segments:10},scene);nose.parent=player;nose.position.set(0,1.99,.205);nose.scaling.set(.7,.75,.65);nose.material=skin;
+const belt=MeshBuilder.CreateBox("leather belt",{width:.58,height:.09,depth:.34},scene);belt.parent=player;belt.position.y=.62;belt.material=shoe;
+const buckle=MeshBuilder.CreateBox("belt buckle",{width:.1,height:.08,depth:.025},scene);buckle.parent=player;buckle.position.set(0,.62,.18);buckle.material=detail;
 const arms=[] as import("@babylonjs/core").Mesh[],legs=[] as import("@babylonjs/core").Mesh[];
 for(const side of [-1,1]){
- const shoulder=MeshBuilder.CreateSphere("shoulder armor",{diameter:.34,segments:12},scene);shoulder.parent=player;shoulder.position.set(side*.4,1.43,0);shoulder.material=armor;
- const upper=MeshBuilder.CreateCapsule("upper arm",{height:.53,radius:.13},scene);upper.parent=player;upper.position.set(side*.43,1.08,0);upper.material=suit;arms.push(upper);
- const forearm=MeshBuilder.CreateCapsule("arm guard",{height:.43,radius:.135},scene);forearm.parent=player;forearm.position.set(side*.45,.91,.045);forearm.material=metal;
- const thigh=MeshBuilder.CreateCapsule("armored leg",{height:.7,radius:.16},scene);thigh.parent=player;thigh.position.set(side*.18,.39,0);thigh.material=suit;legs.push(thigh);
- const knee=MeshBuilder.CreateSphere("knee guard",{diameter:.27},scene);knee.parent=player;knee.position.set(side*.18,.34,.13);knee.material=armor;
- const boot=MeshBuilder.CreateBox("combat boot",{width:.29,height:.2,depth:.42},scene);boot.parent=player;boot.position.set(side*.18,.09,.08);boot.material=metal;
+ const shoulder=MeshBuilder.CreateSphere("suit shoulder",{diameter:.29,segments:16},scene);shoulder.parent=player;shoulder.position.set(side*.37,1.42,0);shoulder.material=suit;
+ const upper=MeshBuilder.CreateCapsule("suit sleeve",{height:.57,radius:.125},scene);upper.parent=player;upper.position.set(side*.41,1.13,0);upper.material=suit;arms.push(upper);
+ const forearm=MeshBuilder.CreateCapsule("shirt cuff and sleeve",{height:.48,radius:.115},scene);forearm.parent=player;forearm.position.set(side*.43,.82,.015);forearm.material=suit;
+ const hand=MeshBuilder.CreateSphere("hand",{diameter:.17,segments:12},scene);hand.parent=player;hand.position.set(side*.43,.55,.045);hand.material=skin;
+ const thigh=MeshBuilder.CreateCapsule("tailored trousers",{height:.72,radius:.145},scene);thigh.parent=player;thigh.position.set(side*.17,.35,0);thigh.material=suit;legs.push(thigh);
+ const shoeMesh=MeshBuilder.CreateBox("formal leather shoe",{width:.27,height:.15,depth:.4},scene);shoeMesh.parent=player;shoeMesh.position.set(side*.17,.085,.09);shoeMesh.material=shoe;
 }
+const lapelL=MeshBuilder.CreateBox("left lapel",{width:.12,height:.52,depth:.045},scene);lapelL.parent=player;lapelL.position.set(-.12,1.35,.29);lapelL.rotation.z=-.22;lapelL.material=detail;
+const lapelR=MeshBuilder.CreateBox("right lapel",{width:.12,height:.52,depth:.045},scene);lapelR.parent=player;lapelR.position.set(.12,1.35,.29);lapelR.rotation.z=.22;lapelR.material=detail;
 const third=new ArcRotateCamera("third person",0,1.12,7,player.position.add(new Vector3(0,1.35,0)),scene);third.lowerRadiusLimit=4;third.upperRadiusLimit=10;third.lowerBetaLimit=.68;third.upperBetaLimit=1.42;third.inputs.removeByType("ArcRotateCameraMouseWheelInput");
 const first=new ArcRotateCamera("first person",0,Math.PI/2,.1,player.position.add(new Vector3(0,1.68,-10)),scene);first.inputs.removeByType("ArcRotateCameraMouseWheelInput");third.attachControl(canvas,true);scene.activeCamera=third;
 const terminal=block("signal terminal",0,0,-13.5,1.35,1.35,.7,glass);const screen=MeshBuilder.CreatePlane("terminal screen",{width:1.05,height:.72},scene);screen.position.set(0,1,-13.12);screen.material=glow;const terminalGlow=new PointLight("terminal glow",new Vector3(0,1.4,-13),scene);terminalGlow.diffuse=new Color3(.04,1,.8);terminalGlow.intensity=135;terminalGlow.range=8;
