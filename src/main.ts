@@ -68,4 +68,60 @@ function closeLesson(){$("lesson").classList.add("hidden");paused=false}
 $("lesson-close").onclick=closeLesson;$("lesson-back").onclick=closeLesson;
 $("lesson-next").onclick=()=>{const m=modules[activeModule];if(!lessonStarted){lessonStarted=true;$("lesson-body").innerHTML='<div class="lesson-note">'+m.lesson+'</div><h3 class="quiz-question">'+m.question+'</h3><div class="quiz-options">'+m.choices.map((choice,i)=>'<button class="quiz-option" data-choice="'+i+'">'+choice+'</button>').join("")+'</div><p id="quiz-feedback" class="quiz-feedback"></p>';$("lesson-next").textContent="CHECK ANSWER";document.querySelectorAll<HTMLButtonElement>(".quiz-option").forEach(b=>b.onclick=()=>{document.querySelectorAll(".quiz-option").forEach(x=>x.classList.remove("selected"));b.classList.add("selected")});return}const selected=document.querySelector<HTMLButtonElement>(".quiz-option.selected");if(!selected){$("quiz-feedback").textContent="Choose an answer to continue.";return}const correct=Number(selected.dataset.choice)===m.answer;$("quiz-feedback").textContent=(correct?"✓ Correct. ":"Not quite. ")+m.explain;$("quiz-feedback").classList.toggle("good",correct);if(correct){localStorage.setItem("cyberverse-module-"+activeModule,"complete");$("lesson-next").textContent="MODULE COMPLETE";$("lesson-next").onclick=()=>{closeLesson();$("objective").textContent="✓  "+m.title+" completed";$("progress").style.width="25%";$("status").innerHTML="LEARNING PROGRESS <b>25%</b>";toast("MODULE COMPLETED · KNOWLEDGE VERIFIED")}}else{$("lesson-next").textContent="TRY AGAIN";$("lesson-next").onclick=()=>openLesson(activeModule)}};
 document.querySelectorAll<HTMLButtonElement>("#academy-nav button").forEach((b,i)=>b.onclick=()=>{document.querySelectorAll("#academy-nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");openLesson(i)});
-\nwindow.addEventListener("resize",()=>engine.resize());setQuality("medium");engine.runRenderLoop(()=>scene.render());setTimeout(()=>{$("loading").style.opacity="0";setTimeout(()=>$("loading").remove(),700);toast("NOVA CITY ONLINE · LOCATE THE SIGNAL AT CYBER DEFENCE HQ")},850);
+window.addEventListener("resize",()=>engine.resize());setQuality("medium");engine.runRenderLoop(()=>scene.render());setTimeout(()=>{$("loading").style.opacity="0";setTimeout(()=>$("loading").remove(),700);toast("NOVA CITY ONLINE · LOCATE THE SIGNAL AT CYBER DEFENCE HQ")},850);
+
+
+// NOVA CITY FINAL PASS — landmark skyline, moving city life and persistent progress.
+const twinNorth=tower(-7,-49,9,10,72,22);
+const twinSouth=tower(7,-49,10,11,88,23);
+twinNorth.name="Nova twin tower — west";
+twinSouth.name="Nova twin tower — east";
+block("tower skybridge west", -3.4, 28, -49, 2.4, 1.2, 2.2, metal);
+block("tower skybridge east", 3.4, 28, -49, 2.4, 1.2, 2.2, metal);
+for (const z of [-39,-59]) {
+  block("tower plaza",0,0,z,34,.16,12,concrete);
+  for(let x=-14;x<=14;x+=4){const marker=MeshBuilder.CreateCylinder("plaza light",{height:.08,diameter:.28},scene);marker.position.set(x,.16,z);marker.material=glow;}
+}
+function makeCar(x:number,z:number,rotation:number,color:Color3,offset:number){
+ const root=new TransformNode("city vehicle",scene);root.position.set(x,.1,z);root.rotation.y=rotation;
+ const bodyMat=pbr("vehicle paint "+offset,color,.72,.25);
+ const body=MeshBuilder.CreateBox("vehicle body",{width:1.75,height:.55,depth:3.25},scene);body.parent=root;body.position.y=.48;body.material=bodyMat;
+ const cabin=MeshBuilder.CreateBox("vehicle cabin",{width:1.42,height:.56,depth:1.55},scene);cabin.parent=root;cabin.position.set(0,.99,-.18);cabin.material=glass;
+ for(const side of [-1,1])for(const end of [-1,1]){const wheel=MeshBuilder.CreateCylinder("rubber wheel",{height:.18,diameter:.54},scene);wheel.parent=root;wheel.rotation.z=Math.PI/2;wheel.position.set(side*.88,.28,end*1.02);wheel.material=shoe;}
+ const headMat=new StandardMaterial("head lamps "+offset,scene);headMat.emissiveColor=new Color3(.95,.8,.52);
+ for(const side of [-1,1]){const lampMesh=MeshBuilder.CreateBox("headlamp",{width:.28,height:.12,depth:.06},scene);lampMesh.parent=root;lampMesh.position.set(side*.55,.48,1.65);lampMesh.material=headMat;}
+ return {root,x,z,rotation,offset};
+}
+const traffic=[
+ makeCar(-5,-65,0,new Color3(.09,.23,.25),0),makeCar(5,65,Math.PI,new Color3(.23,.27,.29),1),
+ makeCar(-65,5,Math.PI/2,new Color3(.18,.2,.23),2),makeCar(65,-5,-Math.PI/2,new Color3(.12,.28,.25),3),
+ makeCar(-5,30,0,new Color3(.28,.2,.13),4),makeCar(5,-30,Math.PI,new Color3(.16,.18,.2),5)
+];
+traffic.forEach((car,i)=>{car.root.position.set(car.x,.1,car.z);});
+const walkers: {root:TransformNode;origin:Vector3;phase:number;radius:number;speed:number}[]=[];
+for(let i=0;i<16;i++){
+ const root=new TransformNode("city pedestrian",scene);
+ const x=((i*17)%58)-29,z=((i*23)%58)-29;
+ root.position.set(x,0,z);
+ const coat=pbr("pedestrian outfit "+i,new Color3(.08+(i%4)*.035,.12+(i%3)*.04,.14+(i%5)*.025),.08,.8);
+ const body=MeshBuilder.CreateCapsule("pedestrian body",{height:1.1,radius:.23},scene);body.parent=root;body.position.y=.85;body.material=coat;
+ const head=MeshBuilder.CreateSphere("pedestrian head",{diameter:.34,segments:12},scene);head.parent=root;head.position.y=1.58;head.material=skin;
+ walkers.push({root,origin:root.position.clone(),phase:i*.7,radius:1.6+(i%3),speed:.22+(i%4)*.035});
+}
+let trafficClock=0;
+scene.onBeforeRenderObservable.add(()=>{
+ if(paused)return;
+ const dt=Math.min(engine.getDeltaTime()/1000,.04);trafficClock+=dt;
+ traffic.forEach((car,i)=>{
+  const dir=i%2===0?1:-1;
+  if(i<2){car.root.position.z+=dir*dt*5.2;if(car.root.position.z>76)car.root.position.z=-76;if(car.root.position.z< -76)car.root.position.z=76;}
+  else if(i<4){car.root.position.x+=dir*dt*4.6;if(car.root.position.x>76)car.root.position.x=-76;if(car.root.position.x< -76)car.root.position.x=76;}
+  else {car.root.position.z+=dir*dt*3.2;if(car.root.position.z>76)car.root.position.z=-76;if(car.root.position.z< -76)car.root.position.z=76;}
+ });
+ walkers.forEach(w=>{const t=trafficClock*w.speed+w.phase;w.root.position.x=w.origin.x+Math.sin(t)*w.radius;w.root.position.z=w.origin.z+Math.cos(t*.7)*w.radius;w.root.rotation.y=Math.atan2(Math.cos(t),-Math.sin(t));});
+});
+// Restore completed learning modules and show accurate progress.
+const completedModules=modules.filter((_,i)=>localStorage.getItem("cyberverse-module-"+i)==="complete").length;
+if(completedModules){$("progress").style.width=(completedModules/modules.length*100)+"%";$("status").innerHTML="LEARNING PROGRESS <b>"+Math.round(completedModules/modules.length*100)+"%</b>";$("objective").textContent=completedModules+" / "+modules.length+" academy modules completed";}
+window.addEventListener("keydown",e=>{if(e.code==="KeyM"&&!e.repeat){$("academy-nav").classList.toggle("nav-hidden");}});
+toast("NOVA CITY EXPANDED · LIVE TRAFFIC AND CITIZENS ONLINE");
