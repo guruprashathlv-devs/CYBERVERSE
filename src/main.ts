@@ -72,10 +72,8 @@ window.addEventListener("resize",()=>engine.resize());setQuality("medium");engin
 
 
 // NOVA CITY FINAL PASS — landmark skyline, moving city life and persistent progress.
-const twinNorth=tower(-7,-49,9,10,72,22);
-const twinSouth=tower(7,-49,10,11,88,23);
-twinNorth.name="Nova twin tower — west";
-twinSouth.name="Nova twin tower — east";
+tower(-7,-49,9,10,72,22);
+tower(7,-49,10,11,88,23);
 block("tower skybridge west", -3.4, 28, -49, 2.4, 1.2, 2.2, metal);
 block("tower skybridge east", 3.4, 28, -49, 2.4, 1.2, 2.2, metal);
 for (const z of [-39,-59]) {
