@@ -48,3 +48,19 @@ footer kbd{border-color:rgba(190,220,213,.28);color:#e4f3ed;background:rgba(7,18
 #academy-nav.nav-hidden{display:none!important}
 #academy-nav button:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #a1e5d8;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+#intro-screen{position:absolute;z-index:30;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;background:radial-gradient(ellipse at 50% 45%,rgba(16,46,48,.52),rgba(3,10,13,.93) 72%),linear-gradient(135deg,rgba(4,13,17,.96),rgba(8,25,28,.88));backdrop-filter:blur(8px);transition:opacity .5s,transform .5s}
+#intro-screen.intro-exit{opacity:0;transform:scale(1.025);pointer-events:none}
+.intro-kicker{font:10px 'DM Mono';letter-spacing:.28em;color:#9acfc3}
+.intro-mark{margin-top:24px;font:800 clamp(42px,8vw,82px) 'Barlow Condensed';letter-spacing:.16em;color:#e9f5f2;text-shadow:0 8px 40px #000}
+.intro-mark:first-letter{color:#91d8c9}
+.intro-mark span{color:#91d8c9}
+#intro-screen h1{margin:2px 0 14px;font:600 clamp(13px,2vw,19px) 'DM Mono';letter-spacing:.48em;color:#b9d3cb}
+.intro-copy{max-width:510px;margin:10px auto 22px;color:#bdcbc7;font-size:13px;line-height:1.8}
+.intro-rule{width:min(440px,80vw);height:1px;background:linear-gradient(90deg,transparent,rgba(145,216,201,.55),transparent);margin:10px 0 18px}
+.intro-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;color:#9fb5ad;font:9px 'DM Mono';letter-spacing:.08em}
+.intro-controls b{color:#e1f0ea;font-weight:500}
+#enter-city{margin-top:32px;padding:15px 24px;background:#d7e9e3;border:1px solid #d7e9e3;color:#10201d;font:700 11px 'DM Mono';letter-spacing:.12em;cursor:pointer;transition:transform .2s,background .2s}
+#enter-city:hover{transform:translateY(-2px);background:#a8ded1}
+#enter-city span{margin-left:18px;font-size:15px}
+.intro-foot{margin-top:32px;color:#6f8d84;font:8px 'DM Mono';letter-spacing:.2em}
+@media(max-width:600px){.intro-copy{font-size:12px}.intro-controls{gap:12px}.intro-foot{font-size:7px}}
