@@ -1,5 +1,5 @@
 import "./style.css";
-import { ArcRotateCamera, Color3, Color4, Engine, HemisphericLight, MeshBuilder, PBRMaterial, PointLight, Scene, StandardMaterial, Vector3 } from "@babylonjs/core";
+import { ArcRotateCamera, Color3, Color4, Engine, HemisphericLight, MeshBuilder, PBRMaterial, PointLight, Scene, StandardMaterial, TransformNode, Vector3 } from "@babylonjs/core";
 const $=<T extends HTMLElement>(id:string)=>document.getElementById(id) as T;
 const canvas=$<HTMLCanvasElement>("game");
 const engine=new Engine(canvas,true,{antialias:true,adaptToDeviceRatio:true,powerPreference:"high-performance"});
@@ -22,7 +22,7 @@ for(let p=-68;p<=68;p+=17){lamp(p,-8);lamp(p,8);lamp(-8,p);lamp(8,p)}
 block("Cyber Defence HQ",0,0,-24,19,12,15,concrete);block("HQ glass facade",0,3,-16.3,14,5,.15,glass);block("HQ luminous sign",0,9.4,-16.1,10,.48,.16,glow);
 for(let x=-6;x<=6;x+=2)block("HQ mullion",x,3,-16.15,.12,5,.2,metal);
 const lobby=new PointLight("HQ entrance light",new Vector3(0,5,-14),scene);lobby.diffuse=new Color3(.04,.9,.75);lobby.intensity=450;lobby.range=24;
-const player=new (await import("@babylonjs/core")).TransformNode("player",scene);player.position.set(0,0,8);
+const player=new TransformNode("player",scene);player.position.set(0,0,8);
 const suit=pbr("defender carbon suit",new Color3(.025,.08,.09),.6,.38),armor=pbr("defender armor",new Color3(.12,.23,.24),.7,.3),visorMat=new StandardMaterial("visor glow",scene);visorMat.emissiveColor=new Color3(.04,.8,.72);
 const torso=MeshBuilder.CreateCapsule("player torso",{height:1.2,radius:.32},scene);torso.parent=player;torso.position.y=1.12;torso.material=suit;
 const head=MeshBuilder.CreateSphere("helmet",{diameter:.46,segments:16},scene);head.parent=player;head.position.y=1.9;head.material=armor;
