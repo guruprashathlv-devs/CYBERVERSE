@@ -42,7 +42,7 @@ for(const side of [-1,1]){
  const knee=MeshBuilder.CreateSphere("knee guard",{diameter:.27},scene);knee.parent=player;knee.position.set(side*.18,.34,.13);knee.material=armor;
  const boot=MeshBuilder.CreateBox("combat boot",{width:.29,height:.2,depth:.42},scene);boot.parent=player;boot.position.set(side*.18,.09,.08);boot.material=metal;
 }
-const third=new ArcRotateCamera("third person",0,1.12,7,player.position.add(new Vector3(0,1.35,0)),scene);third.lowerRadiusLimit=4;third.upperRadiusLimit=10;third.lowerBetaLimit=.68;third.upperBetaLimit=1.42;third.attachControl(canvas,true);third.inputs.removeByType("ArcRotateCameraMouseWheelInput");
+const third=new ArcRotateCamera("third person",0,1.12,7,player.position.add(new Vector3(0,1.35,0)),scene);third.lowerRadiusLimit=4;third.upperRadiusLimit=10;third.lowerBetaLimit=.68;third.upperBetaLimit=1.42;third.inputs.removeByType("ArcRotateCameraMouseWheelInput");
 const first=new ArcRotateCamera("first person",0,Math.PI/2,.1,player.position.add(new Vector3(0,1.7,0)),scene);first.inputs.removeByType("ArcRotateCameraMouseWheelInput");third.attachControl(canvas,true);scene.activeCamera=third;
 const terminal=block("signal terminal",0,0,-13.5,1.35,1.35,.7,glass);const screen=MeshBuilder.CreatePlane("terminal screen",{width:1.05,height:.72},scene);screen.position.set(0,1,-13.12);screen.material=glow;const terminalGlow=new PointLight("terminal glow",new Vector3(0,1.4,-13),scene);terminalGlow.diffuse=new Color3(.04,1,.8);terminalGlow.intensity=135;terminalGlow.range=8;
 let view:"third"|"first"="third",quality="medium",done=false,paused=false,near=false,speed=0,step=0;const keys=new Set<string>();let notification=0;
