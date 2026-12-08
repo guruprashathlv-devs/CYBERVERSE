@@ -123,3 +123,10 @@ const completedModules=modules.filter((_,i)=>localStorage.getItem("cyberverse-mo
 if(completedModules){$("progress").style.width=(completedModules/modules.length*100)+"%";$("status").innerHTML="LEARNING PROGRESS <b>"+Math.round(completedModules/modules.length*100)+"%</b>";$("objective").textContent=completedModules+" / "+modules.length+" academy modules completed";}
 window.addEventListener("keydown",e=>{if(e.code==="KeyM"&&!e.repeat){$("academy-nav").classList.toggle("nav-hidden");}});
 toast("NOVA CITY EXPANDED · LIVE TRAFFIC AND CITIZENS ONLINE");
+// NOVA CITY TITLE SEQUENCE — clear entry point and control briefing.
+paused=true;
+const intro=document.createElement("section");
+intro.id="intro-screen";
+intro.innerHTML='<div class="intro-kicker">TERVA TECHNOLOGIES PRESENTS</div><div class="intro-mark">C<span>YBER</span>VERSE</div><h1>NOVA CITY</h1><p class="intro-copy">A city-wide signal anomaly has been detected. Enter the district, trace the source and learn to defend the digital world.</p><div class="intro-rule"></div><div class="intro-controls"><span><b>W A S D</b> MOVE</span><span><b>MOUSE</b> LOOK</span><span><b>SHIFT</b> SPRINT</span><span><b>V</b> CAMERA</span></div><button id="enter-city">ENTER NOVA CITY <span>↗</span></button><div class="intro-foot">CHAPTER 01 · FIRST SIGNAL · SINGLE PLAYER</div>';
+$("app").appendChild(intro);
+$("enter-city").addEventListener("click",()=>{paused=false;intro.classList.add("intro-exit");window.setTimeout(()=>intro.remove(),500);toast("MISSION STARTED · TRACE THE SIGNAL AT CYBER DEFENCE HQ")});
