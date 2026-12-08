@@ -1,55 +1,58 @@
 # CYBERVERSE — Nova City
-A browser-based 3D cybersecurity action-adventure vertical slice by Terva Technologies.
 
-## Stack
-- Vite + TypeScript
-- Babylon.js 8
-- WebGL rendering with scalable resolution
-- Static Vercel deployment
+A browser-based 3D cybersecurity adventure and learning simulation by Terva Technologies.
 
 ## Run locally
+
 Requires Node.js 20.19+ or 22.12+.
+
 ```bash
 npm install
 npm run dev
 ```
 
-## Build
+## Production build
+
 ```bash
 npm run typecheck
 npm run build
 npm run preview
 ```
-The production output is `dist/`.
 
-## Vercel
-Import this repository. Use Framework Preset **Vite**, Build Command **npm run build**, Output Directory **dist**. No environment variables are required for this prototype.
+The production output is `dist/`. Deploy with Vercel using the **Vite** preset, build command `npm run build`, and output directory `dist`.
 
-## Controls
-- W/A/S/D: move
-- Shift: sprint
-- V: switch first/third person
-- E: interact with the signal terminal
-- Esc: pause
-- Settings: graphics presets
+## Game controls
 
-## Current scope
-- Procedural Nova City blockout and central Cyber Defence HQ
-- First-person and third-person camera
-- Keyboard movement and sprint with simple procedural limb animation
-- One interactive incident-response objective
-- HUD, mission progress, settings and render-quality scaling
+| Input | Action |
+|---|---|
+| W / A / S / D or arrow keys | Move |
+| Mouse drag | Look around |
+| Shift | Sprint |
+| V | Switch first-/third-person camera |
+| E | Interact with the signal terminal |
+| Esc | Pause / resume |
+| Settings button | Graphics and camera settings |
+| Academy buttons | Open cybersecurity learning modules |
+| M | Hide / show academy navigation |
 
-## Production status
-This is a playable starting vertical slice, not a finished AAA game. The character and environment currently use procedural geometry. Future production work should add licensed/original GLB characters, rigged animation, authored architecture, interior spaces, audio, story sequences, save data and deeper mission mechanics.
+## Included gameplay
 
-Performance and 4K output depend on the player's GPU and display. The quality setting uses scalable render resolution; it does not force 4K on integrated graphics.
+- Procedurally generated Nova City with a central Cyber Defence HQ and a twin-tower skyline inspired by the supplied architectural references.
+- First-person and third-person camera modes, keyboard movement, sprinting and procedural character animation.
+- Moving traffic, pedestrian activity, street lighting, road markings, plaza spaces and an interactive signal terminal.
+- Four short cybersecurity academy modules with multiple-choice knowledge checks.
+- Local browser progress persistence for completed modules.
+- Mission HUD, settings panel, quality scaling and live FPS display.
+- Responsive HUD layout for desktop and smaller screens.
 
-## Asset licensing
-Use original assets or assets whose licenses permit the intended commercial distribution. Record creator, source, license and attribution in `ASSET_CREDITS.md`. Do not treat arbitrary web image-search results as game-ready or commercially reusable assets.
+## Technical notes
 
-## Documentation
-- Babylon.js: https://www.babylonjs.com/specifications/
-- WebGPU support: https://doc.babylonjs.com/setup/support/webGPU
-- Character controller: https://doc.babylonjs.com/features/featuresDeepDive/physics/characterController/
-- Vercel limits: https://vercel.com/docs/limits
+- Vite + TypeScript
+- Babylon.js 8 / WebGL
+- Client-side static deployment; no backend or API key is required for the current game slice.
+
+The city and characters are currently assembled from procedural 3D geometry. The supplied city images are used as visual direction; they are not source 3D meshes or textures. This release is a playable browser game foundation, not a photorealistic AAA production. Visual fidelity and frame rate depend on the player's GPU and display. The High setting does not guarantee native 4K rendering.
+
+## Asset register
+
+See [ASSET_CREDITS.md](./ASSET_CREDITS.md). Only include third-party assets whose licenses permit the intended distribution, and record their creator, source, license and attribution before shipping.
